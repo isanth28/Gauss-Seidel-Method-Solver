@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gauss-Seidel Ultimate Pro</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>🧮 Solver</h2>
+    <button onclick="showTab('matrixTab')">Matrix</button>
+    <button onclick="showTab('equationTab')">Equations</button>
+    <button onclick="showTab('graphTab')">Graphs</button>
+    <button onclick="showTab('stepsTab')">Steps</button>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+
+    <h1 class="title">Gauss-Seidel Ultimate</h1>
+
+    <!-- Matrix -->
+    <div id="matrixTab" class="tab">
+      <label>Size:</label>
+      <select id="size" onchange="createMatrix()">
+        <option value="2">2x2</option>
+        <option value="3" selected>3x3</option>
+        <option value="4">4x4</option>
+      </select>
+      <div id="matrixInput" class="matrix-grid"></div>
+    </div>
+
+    <!-- Equation -->
+    <div id="equationTab" class="tab hidden">
+      <textarea id="equations" rows="6"
+      placeholder="10x + 2y - z = 27
+-3x - 6y + 2z = -61.5
+x + y + 5z = -21.5"></textarea>
+    </div>
+
+    <div class="controls">
+      <label>Tolerance:</label>
+      <input type="number" id="tolerance" value="0.0001">
+      <label>Max Iter:</label>
+      <input type="number" id="maxIter" value="100">
+      <button class="solve-btn" onclick="solve()">🚀 Solve</button>
+    </div>
+
+    <div id="result" class="result-box"></div>
+
+    <!-- Graph -->
+    <div id="graphTab" class="tab hidden">
+      <canvas id="errorChart"></canvas>
+    </div>
+
+    <!-- Steps -->
+    <div id="stepsTab" class="tab hidden">
+      <div id="steps"></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

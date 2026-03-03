@@ -1,0 +1,129 @@
+body {
+  margin:0;
+  font-family:'Segoe UI';
+  background:#0f172a;
+  color:white;
+  overflow:hidden;
+}
+
+/* Animated background glow */
+.bg {
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle at 20% 30%, #00ffff33, transparent),
+             radial-gradient(circle at 80% 70%, #ff00ff33, transparent);
+  animation:moveBg 10s infinite alternate;
+  z-index:-1;
+}
+
+@keyframes moveBg {
+  from { transform:scale(1); }
+  to { transform:scale(1.1); }
+}
+
+.layout {
+  display:flex;
+  height:100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width:220px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(20px);
+  padding:20px;
+  box-shadow:0 0 30px #00ffff55;
+}
+
+.sidebar h2 {
+  margin-bottom:20px;
+}
+
+.sidebar button {
+  width:100%;
+  margin:10px 0;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(45deg,#00ffff,#ff00ff);
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.sidebar button:hover {
+  transform:translateX(5px);
+}
+
+/* Main */
+.main {
+  flex:1;
+  padding:30px;
+  overflow:auto;
+}
+
+.title {
+  font-size:2rem;
+  background:linear-gradient(90deg,#00ffff,#ff00ff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+/* Tabs */
+.tab.hidden { display:none; }
+
+/* Matrix grid */
+.matrix-grid input {
+  width:60px;
+  padding:6px;
+  margin:4px;
+  border-radius:8px;
+  border:none;
+  background:#1e293b;
+  color:#00ffff;
+  text-align:center;
+}
+
+/* Controls */
+.controls {
+  margin:20px 0;
+}
+
+input, select {
+  margin:5px;
+  padding:6px;
+  border-radius:6px;
+  border:none;
+  background:#1e293b;
+  color:white;
+}
+
+.solve-btn {
+  padding:10px 25px;
+  border-radius:20px;
+  border:none;
+  background:linear-gradient(45deg,#00ffff,#ff00ff);
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.solve-btn:hover {
+  box-shadow:0 0 20px #00ffff;
+  transform:scale(1.05);
+}
+
+/* Result box */
+.result-box {
+  background:rgba(255,255,255,0.05);
+  padding:20px;
+  border-radius:15px;
+  margin-top:20px;
+  box-shadow:0 0 20px #ff00ff33;
+  animation:fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform:translateY(10px);}
+  to {opacity:1; transform:translateY(0);}
+}
